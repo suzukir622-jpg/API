@@ -31,6 +31,8 @@ func usersHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	log.Println("users count:", len(users))
+
 	if err := json.NewEncoder(w).Encode(users); err != nil {
 		log.Println("encode error:", err)
 		http.Error(w, "encode error", http.StatusInternalServerError)
